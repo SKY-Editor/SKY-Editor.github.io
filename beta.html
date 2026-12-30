@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>申请内测资格 — SKYEditor · Distant SKY（远空） | SKY Studio</title>
+  <link rel="canonical" href="https://sky-studio-io.github.io/beta.html">
   <meta name="description" content="SKYEditor 内测申请：加入 Distant SKY（远空）内测，获取安装包与使用支持。">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
@@ -43,21 +44,21 @@
     }
 
 
-    /* ================= 主区 ================= */
-    .apply-wrap {
-      min-height: 100vh;
-      box-sizing: border-box;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: calc(var(--header-h) + 2.5rem) 1.25rem 3.5rem;
+    /* ================= 页面骨架 · Hero ================= */
+    .page { padding: 3.2rem 1.25rem 0; }
+    .page-inner { width: 100%; max-width: 62rem; margin: 0 auto; }
+
+    .page-hero {
+      padding: clamp(2.4rem, 6vh, 3.6rem) 0 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
     }
-    .apply-inner { width: 100%; max-width: 44rem; margin: 0 auto; text-align: center; }
 
     .brand-mark {
-      margin: 0 0 clamp(.7rem, 1.8vh, 1.2rem);
+      margin: 0 0 clamp(.7rem, 1.8vh, 1.1rem);
       padding-left: .18em;
-      font-size: clamp(.86rem, 1.7vw, 1.15rem);
+      font-size: clamp(.82rem, 1.5vw, 1rem);
       font-weight: 700;
       letter-spacing: .18em;
       text-transform: uppercase;
@@ -65,12 +66,12 @@
       color: #14305C;
     }
 
-    .apply-title {
+    .page-title {
       margin: 0;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.1;
+      font-size: clamp(2.6rem, 7vw, 4.6rem);
+      line-height: 1.05;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.035em;
       background: linear-gradient(180deg, #1E5BFF 0%, #2C63C8 55%, #3B7BFF 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -79,143 +80,497 @@
     }
 
     .hero-hairline {
-      width: clamp(160px, 24vw, 380px);
+      width: clamp(160px, 24vw, 340px);
       height: 1px;
       border: 0;
-      margin: clamp(1rem, 2.4vh, 1.6rem) auto clamp(1rem, 2.2vh, 1.5rem);
+      margin: clamp(1rem, 2.4vh, 1.5rem) auto clamp(1rem, 2.2vh, 1.4rem);
       background: rgba(16, 32, 58, .12);
     }
 
-    .apply-motto {
-      margin: 0 auto clamp(.7rem, 1.8vh, 1.1rem);
-      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
-      font-weight: 700;
-      letter-spacing: .1em;
-      color: #14305C;
-      line-height: 1.5;
-    }
-
-    .beta-line {
-      font-size: clamp(.78rem, 1.05vw, .9rem);
+    .hero-sub {
+      max-width: 32rem;
+      margin: 0 auto clamp(1.1rem, 2.4vh, 1.5rem);
+      font-size: clamp(.86rem, 1.15vw, .98rem);
       color: #64748B;
-      letter-spacing: .06em;
-      margin: 0 0 clamp(1.4rem, 3vh, 2.2rem);
-    }
-    .beta-line strong { color: var(--brand); font-weight: 700; }
-
-    /* ================= 申请卡 ================= */
-    .apply-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(30,91,255,.12);
-      border-radius: 18px;
-      padding: clamp(1.3rem, 3vh, 2rem) clamp(1.2rem, 3vw, 2rem);
-      box-shadow: 0 12px 40px rgba(30,91,255,.08);
-      text-align: left;
-    }
-    .card-title {
-      margin: 0 0 .5rem;
-      font-size: clamp(1rem, 1.6vw, 1.15rem);
-      font-weight: 700;
-      color: #111827;
-    }
-    .card-desc {
-      margin: 0 0 clamp(.9rem, 2vh, 1.2rem);
-      font-size: clamp(.8rem, 1.05vw, .9rem);
-      color: #64748B;
-      line-height: 1.8;
-    }
-    .card-desc strong { color: #14305C; }
-
-    .steps { margin: 0 0 clamp(1rem, 2.2vh, 1.4rem); padding: 0; list-style: none; }
-    .steps li {
-      display: flex;
-      gap: .6rem;
-      font-size: clamp(.78rem, 1vw, .88rem);
-      color: #64748B;
-      line-height: 1.75;
-      padding: .3rem 0;
-    }
-    .steps li span.idx {
-      flex: none;
-      width: 1.35rem; height: 1.35rem;
-      margin-top: .18rem;
-      border-radius: 999px;
-      background: rgba(230,238,255,.9);
-      color: var(--brand);
-      font-size: .7rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      line-height: 1.85;
+      letter-spacing: .01em;
     }
 
-    /* QQ 群展示位 */
-    .qq-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: .9rem;
-      padding: clamp(.85rem, 2vh, 1.1rem) clamp(.9rem, 2vw, 1.2rem);
-      border-radius: 14px;
-      background: #F0F5FF;
-      border: 1px dashed rgba(30,91,255,.28);
-    }
-    .qq-label {
-      margin: 0 0 .28rem;
-      font-size: .72rem;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: #64748B;
-      font-weight: 600;
-    }
-    .qq-number {
-      margin: 0;
-      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
-      font-weight: 800;
-      letter-spacing: .04em;
-      color: var(--brand);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .qq-number.pending { color: #94A3B8; font-weight: 700; }
-
-    .btn-glow { transition: all .3s ease; }
-    .btn-glow:hover { box-shadow: 0 8px 32px rgba(30,91,255,.35), 0 2px 8px rgba(30,91,255,.2); }
-
-    .btn-glow-outline { transition: all .3s ease; }
-    .btn-glow-outline:hover { box-shadow: 0 6px 24px rgba(30,91,255,.15), 0 1px 4px rgba(30,91,255,.1); }
-
-    /* 未开放的加群按钮 */
-    .btn-disabled,
-    .btn-disabled:hover {
-      background: #E2E8F3 !important;
-      color: #94A3B8 !important;
-      cursor: not-allowed;
-      box-shadow: none !important;
-      pointer-events: none;
-    }
-
-    .back-link {
+    /* 版本胶囊：与首页 .version-pill 同款 */
+    .build-pill {
       display: inline-flex;
       align-items: center;
       gap: .45rem;
-      margin-top: clamp(1.2rem, 2.6vh, 1.8rem);
-      color: #64748B;
-      font-size: .86rem;
+      padding: .34rem .9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(30,91,255,.22);
+      color: var(--brand);
+      font-size: clamp(.7rem, .95vw, .8rem);
       font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .build-pill i { font-size: .42rem; }
+
+    /* ================= 通用区块 ================= */
+    .block { margin-top: clamp(3rem, 7vh, 4.6rem); }
+    .block-head { text-align: center; }
+    .block-eyebrow {
+      margin: 0 0 .55rem;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+    .block-title {
+      margin: 0 0 .4rem;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      color: #111827;
+    }
+    .block-sub {
+      margin: 0 0 clamp(1.4rem, 3vh, 1.9rem);
+      font-size: clamp(.8rem, 1.05vw, .9rem);
+      color: #94A3B8;
+      letter-spacing: .02em;
+    }
+
+    /* ================= 卡片 ================= */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid rgba(30,91,255,.10);
+      border-radius: 18px;
+      box-shadow: 0 10px 34px rgba(30,91,255,.07);
+      padding: clamp(1.15rem, 2.4vh, 1.6rem) clamp(1.1rem, 2vw, 1.55rem);
+    }
+
+    /* 流程 + 入群 双栏 */
+    .join-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .steps { display: flex; flex-direction: column; }
+    .step { display: flex; gap: .85rem; padding: .78rem 0; }
+    .step:first-child { padding-top: 0; }
+    .step:last-child { padding-bottom: 0; }
+    .step + .step { border-top: 1px solid rgba(15, 32, 58, .07); }
+    .step-idx {
+      flex: none;
+      width: 1.6rem;
+      padding-top: .16rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--brand);
+    }
+    .step-name {
+      margin: 0 0 .22rem;
+      font-size: .94rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.4;
+    }
+    .step-desc {
+      margin: 0;
+      font-size: .85rem;
+      color: #64748B;
+      line-height: 1.75;
+    }
+
+    /* 入群卡 */
+    .join-card { display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; }
+    .join-label {
+      margin: 0 0 .55rem;
+      font-size: .8rem;
+      font-weight: 600;
+      color: #64748B;
+      letter-spacing: .02em;
+    }
+    .join-number {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: .05em;
+      line-height: 1.2;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+    }
+    .join-number.is-ready { color: var(--brand); }
+    .join-hint {
+      margin: .5rem 0 0;
+      font-size: .78rem;
+      color: #94A3B8;
+      line-height: 1.7;
+    }
+    .btn-join {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      width: 100%;
+      padding: .74rem 1rem;
+      border-radius: 12px;
+      border: 1px solid #E4E9F2;
+      background: #E4E9F2;
+      color: #98A2B3;
+      font-size: .88rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn-join i { color: #AEB7C6; }
+    .btn-join.is-disabled { cursor: not-allowed; }
+    .btn-join.is-ready {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: box-shadow .3s ease, background-color .2s ease;
+    }
+    .btn-join.is-ready i { color: rgba(255,255,255,.9); }
+    .btn-join.is-ready:hover { box-shadow: 0 8px 32px rgba(30,91,255,.35), 0 2px 8px rgba(30,91,255,.2); }
+
+    /* ================= 使用须知 ================= */
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .note {
+      display: flex;
+      gap: .85rem;
+      align-items: flex-start;
+      padding: clamp(1rem, 2.2vh, 1.3rem) clamp(1rem, 1.8vw, 1.25rem);
+      background: #FFFFFF;
+      border: 1px solid rgba(30,91,255,.10);
+      border-radius: 16px;
+      box-shadow: 0 8px 26px rgba(30,91,255,.055);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .note:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(30,91,255,.10); }
+    .note-ico {
+      flex: none;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: #E6EEFF;
+      color: var(--brand);
+      font-size: .95rem;
+    }
+    .note-title {
+      margin: 0 0 .25rem;
+      font-size: .92rem;
+      font-weight: 700;
+      color: #111827;
+    }
+    .note-desc { margin: 0; font-size: .84rem; color: #64748B; line-height: 1.75; }
+
+    /* ================= 常见问题 ================= */
+    .faq-wrap { max-width: 42rem; margin: 0 auto; }
+    .faq { border-top: 1px solid rgba(15, 32, 58, .08); }
+    .faq details { border-bottom: 1px solid rgba(15, 32, 58, .08); }
+    .faq summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .95rem .15rem;
+      font-size: .92rem;
+      font-weight: 600;
+      color: #1F2937;
       transition: color .2s ease;
     }
-    .back-link:hover { color: var(--brand); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary:hover { color: var(--brand); }
+    .faq summary i {
+      flex: none;
+      margin-top: .28rem;
+      font-size: .7rem;
+      color: #9CA3AF;
+      transition: transform .25s ease;
+    }
+    .faq details[open] summary i { transform: rotate(180deg); }
+    .faq details[open] summary { color: #111827; }
+    .faq-a {
+      margin: 0;
+      padding: 0 .15rem 1.1rem;
+      font-size: .86rem;
+      color: #64748B;
+      line-height: 1.85;
+    }
 
-    /* ================= 页脚 ================= */
+    /* ================= 收尾 ================= */
+    .closing {
+      text-align: center;
+      padding: clamp(2.8rem, 7vh, 4rem) 0 clamp(3.4rem, 8vh, 4.6rem);
+    }
+    .closing p {
+      margin: 0 0 1.1rem;
+      font-size: .88rem;
+      color: #94A3B8;
+      letter-spacing: .02em;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .7rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(30,91,255,.22);
+      background: #FFFFFF;
+      color: var(--brand);
+      font-size: .86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(230,238,255,.62);
+      border-color: rgba(30,91,255,.34);
+      box-shadow: 0 6px 20px rgba(30,91,255,.10);
+    }
+
+    /* 页脚辅助链（沿用全站命名） */
     .footer-link { color: #9CA3AF; transition: color .2s ease; }
     .footer-link:hover { color: #FFFFFF; }
 
-    @media (max-width: 900px), (max-height: 720px) {
-      :root { --header-h: 72px; }
-      .apply-wrap { padding: calc(var(--header-h) + 1.5rem) 1rem 2.5rem; }
+    /* ================= 服务条款弹窗 ================= */
+    body.modal-open { overflow: hidden; }
+    .modal {
+      position: fixed; inset: 0; z-index: 80;
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.25rem;
     }
-  
+    .modal[hidden] { display: none; }
+    .modal-panel.is-doc { max-height: min(92vh, 860px); }
+    .modal-panel:focus, .modal-panel:focus-visible { outline: none; }
+    .modal-mask {
+      position: absolute; inset: 0;
+      background: rgba(17, 24, 39, .42);
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    }
+    .modal-panel {
+      position: relative;
+      width: 100%; max-width: 34rem; max-height: min(90vh, 860px);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(30,91,255,.10);
+      border-radius: 20px;
+      box-shadow: 0 24px 70px rgba(15, 35, 95, .22);
+      animation: modalIn .22s ease;
+    }
+    @keyframes modalIn {
+      from { transform: translateY(10px) scale(.985); }
+      to { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .modal-panel { animation: none; }
+    }
+    .modal-head { position: relative; padding: 1.4rem 1.5rem .2rem; }
+    .modal-kicker {
+      margin: 0 0 .35rem;
+      font-size: .68rem; font-weight: 700; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--brand);
+    }
+    .modal-title {
+      margin: 0; font-size: 1.15rem; font-weight: 800;
+      letter-spacing: -.01em; color: #111827;
+    }
+    .modal-close {
+      position: absolute; top: 1.1rem; right: 1.1rem;
+      width: 32px; height: 32px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      border: 0; padding: 0; cursor: pointer;
+      background: rgba(16, 32, 58, .05);
+      color: #6B7280; font-size: .85rem;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .modal-close:hover { background: rgba(16, 32, 58, .09); color: #111827; }
+    .modal-body { padding: .85rem 1.5rem 1.1rem; overflow-y: auto; }
+    .terms-list { margin: 0; padding: 0; list-style: none; }
+    .terms-list li {
+      display: flex; gap: .7rem;
+      padding: .5rem 0;
+      font-size: .85rem; color: #64748B; line-height: 1.7;
+    }
+    .terms-list li:first-child { padding-top: 0; }
+    .terms-list li + li { border-top: 1px solid rgba(15, 32, 58, .06); }
+    .terms-idx {
+      flex: none; width: 1.4rem; padding-top: .14rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+      color: var(--brand);
+    }
+    .terms-list b { display: block; color: #111827; font-weight: 700; margin-bottom: .1rem; }
+    .terms-row { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; margin-top: .5rem; }
+    .terms-open {
+      display: inline-flex; align-items: center; gap: .32rem;
+      padding: .3rem .75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(30,91,255,.22);
+      background: #FFFFFF;
+      color: var(--brand);
+      font-family: inherit; font-size: .78rem; font-weight: 600;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .terms-open:hover { background: rgba(230,238,255,.62); border-color: rgba(30,91,255,.34); }
+    .terms-open i { font-size: .6rem; }
+    .terms-state { font-size: .75rem; color: #94A3B8; }
+    .terms-state.is-agreed { color: #15803D; font-weight: 600; }
+
+    /* 补充条款正文视图 */
+    .doc-body { padding-top: .95rem; }
+    .doc-back {
+      display: inline-flex; align-items: center; gap: .3rem;
+      padding: .28rem .62rem .28rem .48rem;
+      border-radius: 999px; border: 0;
+      background: rgba(16, 32, 58, .045);
+      color: #4B5563;
+      font-family: inherit; font-size: .78rem; font-weight: 600;
+      cursor: pointer;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .doc-back:hover { background: rgba(16, 32, 58, .08); color: #111827; }
+    .doc-back i { font-size: .6rem; }
+    .doc-kicker {
+      margin: .85rem 0 .25rem;
+      font-size: .68rem; font-weight: 700; letter-spacing: .16em;
+      color: #94A3B8;
+    }
+    .doc-title {
+      margin: 0 0 .6rem;
+      font-size: 1rem; font-weight: 800; letter-spacing: -.01em;
+      line-height: 1.55; color: #111827;
+    }
+    .doc-text { font-size: .85rem; color: #64748B; line-height: 1.85; }
+    .doc-text > p { margin: 0 0 .4rem; }
+    .doc-sec {
+      margin: .8rem 0 .3rem;
+      font-size: .7rem; font-weight: 800; letter-spacing: .14em;
+      color: #334155;
+    }
+    .doc-list { list-style: none; margin: 0; padding: 0; }
+    .doc-item {
+      display: flex; gap: .55rem;
+      padding: .2rem 0;
+      font-size: .83rem; line-height: 1.62; color: #4B5563;
+      border-bottom: 1px solid rgba(15, 32, 58, .05);
+    }
+    .doc-item:last-child { border-bottom: 0; }
+    .doc-item-idx {
+      flex: 0 0 auto; width: 1.3rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .7rem; font-weight: 700; letter-spacing: .04em;
+      color: var(--brand);
+      padding-top: .1rem;
+    }
+    .doc-list.is-excluded .doc-item-idx { color: #A3ADBD; }
+    .doc-warn {
+      margin: .7rem 0 0; padding: .55rem .75rem;
+      border-left: 2px solid #C7CFDB; border-radius: 0 8px 8px 0;
+      background: rgba(15, 32, 58, .032);
+      font-size: .79rem; line-height: 1.75; color: #6B7280;
+    }
+    .license-pre {
+      margin: 0 0 .9rem; padding: .9rem 1rem;
+      background: #FBFCFE;
+      border: 1px solid rgba(15, 32, 58, .08);
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .68rem; line-height: 1.75;
+      color: #55607A; white-space: pre-wrap; word-break: break-word;
+    }
+    .lic-jump { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+    .lic-chip {
+      padding: .3rem .7rem;
+      border-radius: 999px; border: 1px solid rgba(15, 32, 58, .1);
+      background: #FFFFFF; color: #4B5563;
+      font-family: inherit; font-size: .75rem; font-weight: 600;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .lic-chip:hover { background: #F4F7FC; border-color: rgba(15, 32, 58, .18); color: #111827; }
+    .terms-note {
+      margin: .8rem 0 0;
+      font-size: .75rem; color: #94A3B8; line-height: 1.65;
+    }
+    .terms-intro {
+      margin: 0 0 .7rem;
+      font-size: .8rem; color: #64748B; line-height: 1.7;
+    }
+    .join-body { padding-top: 1.2rem; }
+    .join-body-text {
+      margin: 0 0 1.15rem;
+      font-size: .85rem; line-height: 1.8; color: #4B5563;
+    }
+    .join-body-number {
+      font-size: clamp(1.5rem, 4.2vw, 1.95rem);
+      letter-spacing: .06em;
+    }
+    .modal-foot {
+      padding: .95rem 1.5rem 1.2rem;
+      border-top: 1px solid rgba(15, 32, 58, .08);
+      background: #FBFCFE;
+    }
+    .terms-check {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .84rem; color: #374151; cursor: pointer; user-select: none;
+    }
+    .terms-check input { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; }
+    .agree-hint {
+      margin: .5rem 0 0;
+      font-size: .76rem; color: #8A94A6; line-height: 1.6;
+    }
+    .agree-hint[hidden] { display: none; }
+    .modal-actions { display: flex; gap: .6rem; margin-top: .95rem; }
+    .btn-ghost, .btn-primary {
+      flex: 1; padding: .68rem 1rem;
+      border-radius: 12px; border: 1px solid transparent;
+      font-family: inherit; font-size: .86rem; font-weight: 600;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .25s ease;
+    }
+    .btn-ghost { background: #FFFFFF; border-color: rgba(15, 32, 58, .12); color: #4B5563; }
+    .btn-ghost:hover { background: #F4F7FC; border-color: rgba(15, 32, 58, .18); }
+    .btn-primary { background: var(--brand); color: #FFFFFF; }
+    .btn-primary:hover { box-shadow: 0 8px 28px rgba(30,91,255,.28); }
+    .btn-primary:disabled {
+      background: #E4E9F2; color: #98A2B3;
+      cursor: not-allowed; box-shadow: none;
+    }
+    @media (max-width: 480px) {
+      .modal { padding: .85rem; }
+      .modal-head { padding: 1.15rem 1.15rem .2rem; }
+      .modal-body { padding: .8rem 1.15rem 1rem; }
+      .modal-foot { padding: .85rem 1.15rem 1.05rem; }
+      .modal-close { top: .9rem; right: .9rem; }
+    }
+
+    /* ================= 小屏适配 ================= */
+    @media (max-width: 900px) {
+      .page { padding: 2.2rem 1rem 0; }
+      .page-hero { padding-top: 1.8rem; }
+    }
+    @media (max-width: 820px) {
+      .join-grid { grid-template-columns: 1fr; }
+      .note-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 1.8rem .9rem 0; }
+      .hero-sub { font-size: .84rem; }
+    }
+
     /* ================= 全站统一顶栏（SKY Studio） ================= */
     :root { --brand: #1E5BFF; --header-h: 84px; }
     @media (max-width: 900px) {
@@ -405,7 +760,7 @@
   <header id="siteHeader" class="site-header">
     <div class="header-inner">
       <nav class="nav-group nav-group-left" aria-label="主导航">
-        <a href="index.html" class="nav-item nav-current">首页</a>
+        <a href="index.html" class="nav-item">首页</a>
         <div class="nav-drop" id="productDrop">
           <button type="button" id="productBtn" class="nav-item" aria-haspopup="true" aria-expanded="false">产品<i class="fa fa-angle-down drop-caret"></i></button>
           <div class="drop-panel" role="menu" aria-label="产品列表">
@@ -448,7 +803,7 @@
 
     <div id="mobileMenu" class="mobile-menu md:hidden hidden">
       <div class="mx-auto max-w-6xl px-4 py-2 flex flex-col">
-        <a href="index.html" class="nav-current">首页</a>
+        <a href="index.html">首页</a>
         <button type="button" id="mProductBtn" class="m-sub" aria-expanded="false">
           <span>产品</span><i class="fa fa-angle-down"></i>
         </button>
@@ -469,48 +824,152 @@
   </header>
 
   <main>
-    <section class="apply-wrap">
-      <div class="apply-inner">
-        <p class="brand-mark">SKY Studio</p>
-        <h1 class="apply-title">申请内测资格</h1>
-        <hr class="hero-hairline">
-        <p class="apply-motto">愿此行，终抵群星</p>
-        <p class="beta-line">Distant SKY（远空）· SKYEditor 内测申请</p>
+    <div class="page">
+      <div class="page-inner">
 
-        <div class="apply-card">
-          <h2 class="card-title">关于 Distant SKY 内测</h2>
-          <p class="card-desc">
-            SKYEditor 目前处于 <strong>Distant SKY（远空）</strong> 内测阶段，基于 TurboWarp 打造，编译器加速、扩展库聚合与窗口化界面均在持续打磨中。
-            内测名额通过官方 QQ 群发放：<strong>入群后即可获取内测安装包、更新通知与问题反馈通道</strong>。
+        <!-- ==================== Hero ==================== -->
+        <section class="page-hero">
+          <p class="brand-mark">SKY Studio</p>
+          <h1 class="page-title">内测申请</h1>
+          <hr class="hero-hairline">
+          <p class="hero-sub">Distant SKY（远空）处于内测阶段，本页说明申请方式与使用须知。</p>
+          <p class="build-pill">
+            <i class="fa fa-circle"></i>
+            <span>当前版本 · <span data-skyeditor-version></span></span>
           </p>
+        </section>
 
-          <ol class="steps">
-            <li><span class="idx">1</span><span>加入下方官方 QQ 内测群，备注「SKYEditor 内测」。</span></li>
-            <li><span class="idx">2</span><span>在群公告中下载当前 <span class="whitespace-nowrap" data-skyeditor-version></span>（Web / Desktop）。</span></li>
-            <li><span class="idx">3</span><span>使用中遇到问题或建议，直接在群内反馈即可。</span></li>
-          </ol>
-
-          <!-- TODO: 填写 QQ 群号与加群链接 -->
-          <div class="qq-box">
-            <div>
-              <p class="qq-label">官方内测 QQ 群</p>
-              <!-- TODO: 将下方「待填写」替换为真实 QQ 群号 -->
-              <p class="qq-number pending">待填写</p>
-            </div>
-            <!-- TODO: 将 href="#" 替换为真实加群链接（如 https://qm.qq.com/q/xxxxx），并移除 disabled 样式与 aria-disabled -->
-            <a href="#" aria-disabled="true" tabindex="-1"
-               class="btn-glow btn-disabled inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm">
-              <i class="fa fa-qq"></i><span>加入 QQ 群</span>
-            </a>
+        <!-- ==================== 申请流程 ==================== -->
+        <section class="block">
+          <div class="block-head">
+            <p class="block-eyebrow">How to Join</p>
+            <h2 class="block-title">申请流程</h2>
+            <p class="block-sub">Three Steps to the Beta Build</p>
           </div>
-        </div>
 
-        <a href="index.html" class="back-link">
-          <i class="fa fa-arrow-left"></i><span>返回官网首页</span>
-        </a>
+          <div class="join-grid">
+            <div class="card">
+              <div class="steps">
+                <div class="step">
+                  <div class="step-idx">01</div>
+                  <div>
+                    <p class="step-name">阅读并同意服务条款</p>
+                    <p class="step-desc">点击「申请加入内测计划」，逐条阅读内测服务条款与支持范围。</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-idx">02</div>
+                  <div>
+                    <p class="step-name">获取群号与加群入口</p>
+                    <p class="step-desc">条款确认后展示内测群群号，可直接加入。</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-idx">03</div>
+                  <div>
+                    <p class="step-name">等待管理员审核</p>
+                    <p class="step-desc">备注「SKYEditor 内测」提交申请，审核通过即可入群，在群公告中下载安装包。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card join-card">
+              <div id="joinLocked">
+                <p class="join-label">内测计划</p>
+                <p class="join-hint">内测按批次开放，入群前需阅读并同意内测服务条款。点击下方按钮开始申请。</p>
+              </div>
+              <div id="joinPanel" hidden>
+                <p class="join-label">内测群</p>
+                <p class="join-number is-ready">1135156408</p>
+                <p class="join-hint">在 QQ 中搜索该群号，或点击下方按钮直接加入。</p>
+              </div>
+              <button type="button" id="joinBtn" class="btn-join is-ready">
+                <i class="fa fa-qq"></i><span>申请加入内测计划</span>
+              </button>
+              <a href="https://qm.qq.com/q/o95YpIwa1U" target="_blank" rel="noopener" id="joinDirect" class="btn-join is-ready" hidden>
+                <i class="fa fa-qq"></i><span>直接加入内测群</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 使用须知 ==================== -->
+        <section class="block">
+          <div class="block-head">
+            <p class="block-eyebrow">Before You Start</p>
+            <h2 class="block-title">使用须知</h2>
+            <p class="block-sub">What to Expect in the Beta</p>
+          </div>
+
+          <div class="note-grid">
+            <div class="note">
+              <div class="note-ico"><i class="fa fa-flask"></i></div>
+              <div>
+                <p class="note-title">版本状态</p>
+                <p class="note-desc">内测期间界面与功能仍在调整，更新随新版本一并发布。</p>
+              </div>
+            </div>
+            <div class="note">
+              <div class="note-ico"><i class="fa fa-archive"></i></div>
+              <div>
+                <p class="note-title">数据备份</p>
+                <p class="note-desc">重要项目请保留 .sb3 副本，避免升级过程中的意外损失。</p>
+              </div>
+            </div>
+            <div class="note">
+              <div class="note-ico"><i class="fa fa-puzzle-piece"></i></div>
+              <div>
+                <p class="note-title">兼容边界</p>
+                <p class="note-desc">标准 .sb3 与扩展齐全的改版项目可直接打开，个别私有格式不在支持范围。</p>
+              </div>
+            </div>
+            <div class="note">
+              <div class="note-ico"><i class="fa fa-shield"></i></div>
+              <div>
+                <p class="note-title">许可协议</p>
+                <p class="note-desc">沿用上游 TurboWarp（GPL-3.0）许可，二次分发请遵循同一协议。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 常见问题 ==================== -->
+        <section class="block">
+          <div class="block-head">
+            <p class="block-eyebrow">FAQ</p>
+            <h2 class="block-title">常见问题</h2>
+            <p class="block-sub">Frequently Asked Questions</p>
+          </div>
+
+          <div class="faq-wrap">
+            <div class="faq">
+              <details>
+                <summary><span>内测提供哪些形态？</span><i class="fa fa-angle-down"></i></summary>
+                <p class="faq-a">Web 与 Desktop 两种形态，共用同一套项目格式与扩展，可按设备任选。</p>
+              </details>
+              <details>
+                <summary><span>与 TurboWarp 是什么关系？</span><i class="fa fa-angle-down"></i></summary>
+                <p class="faq-a">SKYEditor 基于 TurboWarp 深度定制，主线与其保持同步；在此之上增加了窗口化界面、扩展聚合与打包能力。</p>
+              </details>
+              <details>
+                <summary><span>如何确认拿到的是最新版本？</span><i class="fa fa-angle-down"></i></summary>
+                <p class="faq-a">以群公告公布的为准，并与本页顶部标注的版本号核对。</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 收尾 ==================== -->
+        <section class="closing">
+          <p>想先了解编辑器本身？</p>
+          <a href="index.html" class="btn-outline"><span>查看 SKYEditor 主页</span><i class="fa fa-arrow-right"></i></a>
+        </section>
+
       </div>
-    </section>
+    </div>
   </main>
+
 
   <!-- ==================== 页脚 ==================== -->
     <!-- ==================== 页尾（居中五栏 + 三段版权） ==================== -->
@@ -565,6 +1024,835 @@
       </div>
     </div>
   </footer>
+
+  <!-- ==================== 服务条款弹窗 ==================== -->
+  <div class="modal" id="termsModal" hidden>
+    <div class="modal-mask" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="termsTitle" aria-describedby="termsBody" tabindex="-1">
+      <div class="modal-head">
+        <p class="modal-kicker" id="modalKicker">Beta Terms</p>
+        <h2 class="modal-title" id="termsTitle">内测服务条款</h2>
+        <button type="button" class="modal-close" data-close aria-label="关闭"><i class="fa fa-times"></i></button>
+      </div>
+
+      <div class="modal-body" id="termsBody">
+        <p class="terms-intro">以下条款适用于参与 SKYEditor 内测的人员，请在加入前逐条阅读。</p>
+        <ol class="terms-list">
+          <li>
+            <div class="terms-idx">01</div>
+            <div><b>使用规范</b>内测构建仅供本人测试与正常创作使用，不得用于违法违规用途，不得冒用 SKY Studio 或 SKYEditor 名义对外发布、分发或宣称版本状态。</div>
+          </li>
+          <li>
+            <div class="terms-idx">02</div>
+            <div><b>群内秩序</b>请遵守群公告与群规，讨论集中在内测相关问题，不发布广告、拉人、刷屏或与内测无关的内容。</div>
+          </li>
+          <li>
+            <div class="terms-idx">03</div>
+            <div><b>反馈内容</b>群内提交的问题描述、日志与截图可能被用于问题定位与产品改进，提交即视为同意在上述范围内使用。</div>
+          </li>
+          <li>
+            <div class="terms-idx">04</div>
+            <div><b>条款变更</b>条款与内测安排可能随版本调整，调整后在本页与群公告同步；如不接受调整，可停止使用并退出内测。</div>
+          </li>
+          <li>
+            <div class="terms-idx">05</div>
+            <div>
+              <b>支持范围</b>
+              本条款为《受支持使用 SKY Studio 服务的人员和组织》的组成部分，需单独阅读并同意。
+              <span class="terms-row">
+                <button type="button" class="terms-open" id="scopeOpen">阅读该条款<i class="fa fa-angle-right"></i></button>
+                <span class="terms-state" id="scopeState">未阅读</span>
+              </span>
+            </div>
+          </li>
+          <li>
+            <div class="terms-idx">06</div>
+            <div><b>开源许可</b>SKYEditor 基于 TurboWarp（GPL-3.0）构建，源自 Scratch 的部分保留 BSD-3-Clause 许可，协议原文可在此查看。
+              <span class="terms-row">
+                <button type="button" class="terms-open" id="licenseOpen">查看协议原文<i class="fa fa-angle-right"></i></button>
+              </span>
+            </div>
+          </li>
+        </ol>
+        <p class="terms-note">以上为内测期间适用的条款；完整条款将随正式版本发布，如与正式文本不一致，以正式文本为准。</p>
+      </div>
+
+      <!-- 补充条款：《受支持使用 SKY Studio 服务的人员和组织》 -->
+      <div class="modal-body doc-body" id="scopeBody" hidden>
+        <button type="button" class="doc-back" id="scopeBack"><i class="fa fa-angle-left"></i> 返回条款列表</button>
+        <p class="doc-kicker">05 · 支持范围</p>
+        <h3 class="doc-title">受支持使用 SKY Studio 服务的人员和组织</h3>
+        <div class="doc-text" id="scopeText">
+          <p>本条款列明可以使用 SKY Studio 服务的人员和组织，涵盖内测资格、技术支持与问题反馈渠道。</p>
+
+          <h4 class="doc-sec">受支持的开发者与团队</h4>
+          <ol class="doc-list">
+            <li class="doc-item"><span class="doc-item-idx">01</span><span>独立开发 Scratch 项目的个人开发者</span></li>
+            <li class="doc-item"><span class="doc-item-idx">02</span><span>开发 Scratch 项目的团队与组织</span></li>
+            <li class="doc-item"><span class="doc-item-idx">03</span><span>02Studio 团队及 02Engine 开发者</span></li>
+            <li class="doc-item"><span class="doc-item-idx">04</span><span>AstraStudio 团队及 Astra Editor 开发者</span></li>
+            <li class="doc-item"><span class="doc-item-idx">05</span><span>CCW、Gandi、Gandi3 团队及开发者</span></li>
+            <li class="doc-item"><span class="doc-item-idx">06</span><span>ClipCC 团队及开发者</span></li>
+            <li class="doc-item"><span class="doc-item-idx">07</span><span>指针迭代、创客次元 Ctspace、PointerEditor 团队及开发者</span></li>
+            <li class="doc-item"><span class="doc-item-idx">08</span><span>境外 Scratch 编辑器开发者及开发团队</span></li>
+          </ol>
+
+          <h4 class="doc-sec">不受支持的开发者与团队</h4>
+          <ol class="doc-list is-excluded">
+            <li class="doc-item"><span class="doc-item-idx">01</span><span>Bilup 开发者及开发团队</span></li>
+            <li class="doc-item"><span class="doc-item-idx">02</span><span>RemixWarp 开发者及开发团队</span></li>
+            <li class="doc-item"><span class="doc-item-idx">03</span><span>FrostEditor 开发者千絮及开发团队</span></li>
+            <li class="doc-item"><span class="doc-item-idx">04</span><span>其他未列入受支持名单的开发者及开发团队</span></li>
+          </ol>
+
+          <p class="doc-warn">上述未获支持的人员和组织，若仍使用 SKY Studio 服务，由此产生的一切后果由其自行承担。</p>
+        </div>
+      </div>
+
+      <!-- 补充条款：开源协议原文（TurboWarp · GPL-3.0、Scratch · BSD-3-Clause） -->
+      <div class="modal-body doc-body" id="licenseBody" hidden>
+        <button type="button" class="doc-back" id="licenseBack"><i class="fa fa-angle-left"></i> 返回条款列表</button>
+        <p class="doc-kicker">06 · 开源许可</p>
+        <h3 class="doc-title">开源协议原文</h3>
+        <div class="doc-text">
+          <p>SKYEditor 的编辑与运行内核来自 TurboWarp，按 GNU 通用公共许可证第 3 版发布；其中源自 Scratch 的部分沿用 BSD-3-Clause 许可。以下为两份协议的原文，仅统一了行首缩进，文字未作改动。</p>
+          <div class="lic-jump">
+            <button type="button" class="lic-chip" data-jump="gplSec">GPL-3.0 全文</button>
+            <button type="button" class="lic-chip" data-jump="bsdSec">BSD-3-Clause 全文</button>
+          </div>
+          <h4 class="doc-sec" id="gplSec">TurboWarp · GNU General Public License v3.0</h4>
+          <pre class="license-pre">GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+Copyright (C) 2007 Free Software Foundation, Inc. &lt;https://fsf.org/&gt;
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
+
+Preamble
+
+The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works.  By contrast,
+the GNU General Public License is intended to guarantee your freedom to
+share and change all versions of a program--to make sure it remains free
+software for all its users.  We, the Free Software Foundation, use the
+GNU General Public License for most of our software; it applies also to
+any other work released this way by its authors.  You can apply it to
+your programs, too.
+
+When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.
+
+To protect your rights, we need to prevent others from denying you
+these rights or asking you to surrender the rights.  Therefore, you have
+certain responsibilities if you distribute copies of the software, or if
+you modify it: responsibilities to respect the freedom of others.
+
+For example, if you distribute copies of such a program, whether
+gratis or for a fee, you must pass on to the recipients the same
+freedoms that you received.  You must make sure that they, too, receive
+or can get the source code.  And you must show them these terms so they
+know their rights.
+
+Developers that use the GNU GPL protect your rights with two steps:
+(1) assert copyright on the software, and (2) offer you this License
+giving you legal permission to copy, distribute and/or modify it.
+
+For the developers' and authors' protection, the GPL clearly explains
+that there is no warranty for this free software.  For both users' and
+authors' sake, the GPL requires that modified versions be marked as
+changed, so that their problems will not be attributed erroneously to
+authors of previous versions.
+
+Some devices are designed to deny users access to install or run
+modified versions of the software inside them, although the manufacturer
+can do so.  This is fundamentally incompatible with the aim of
+protecting users' freedom to change the software.  The systematic
+pattern of such abuse occurs in the area of products for individuals to
+use, which is precisely where it is most unacceptable.  Therefore, we
+have designed this version of the GPL to prohibit the practice for those
+products.  If such problems arise substantially in other domains, we
+stand ready to extend this provision to those domains in future versions
+of the GPL, as needed to protect the freedom of users.
+
+Finally, every program is threatened constantly by software patents.
+States should not allow patents to restrict development and use of
+software on general-purpose computers, but in those that do, we wish to
+avoid the special danger that patents applied to a free program could
+make it effectively proprietary.  To prevent this, the GPL assures that
+patents cannot be used to render the program non-free.
+
+The precise terms and conditions for copying, distribution and
+modification follow.
+
+TERMS AND CONDITIONS
+
+0. Definitions.
+
+"This License" refers to version 3 of the GNU General Public License.
+
+"Copyright" also means copyright-like laws that apply to other kinds of
+works, such as semiconductor masks.
+
+"The Program" refers to any copyrightable work licensed under this
+License.  Each licensee is addressed as "you".  "Licensees" and
+"recipients" may be individuals or organizations.
+
+To "modify" a work means to copy from or adapt all or part of the work
+in a fashion requiring copyright permission, other than the making of an
+exact copy.  The resulting work is called a "modified version" of the
+earlier work or a work "based on" the earlier work.
+
+A "covered work" means either the unmodified Program or a work based
+on the Program.
+
+To "propagate" a work means to do anything with it that, without
+permission, would make you directly or secondarily liable for
+infringement under applicable copyright law, except executing it on a
+computer or modifying a private copy.  Propagation includes copying,
+distribution (with or without modification), making available to the
+public, and in some countries other activities as well.
+
+To "convey" a work means any kind of propagation that enables other
+parties to make or receive copies.  Mere interaction with a user through
+a computer network, with no transfer of a copy, is not conveying.
+
+An interactive user interface displays "Appropriate Legal Notices"
+to the extent that it includes a convenient and prominently visible
+feature that (1) displays an appropriate copyright notice, and (2)
+tells the user that there is no warranty for the work (except to the
+extent that warranties are provided), that licensees may convey the
+work under this License, and how to view a copy of this License.  If
+the interface presents a list of user commands or options, such as a
+menu, a prominent item in the list meets this criterion.
+
+1. Source Code.
+
+The "source code" for a work means the preferred form of the work
+for making modifications to it.  "Object code" means any non-source
+form of a work.
+
+A "Standard Interface" means an interface that either is an official
+standard defined by a recognized standards body, or, in the case of
+interfaces specified for a particular programming language, one that
+is widely used among developers working in that language.
+
+The "System Libraries" of an executable work include anything, other
+than the work as a whole, that (a) is included in the normal form of
+packaging a Major Component, but which is not part of that Major
+Component, and (b) serves only to enable use of the work with that
+Major Component, or to implement a Standard Interface for which an
+implementation is available to the public in source code form.  A
+"Major Component", in this context, means a major essential component
+(kernel, window system, and so on) of the specific operating system
+(if any) on which the executable work runs, or a compiler used to
+produce the work, or an object code interpreter used to run it.
+
+The "Corresponding Source" for a work in object code form means all
+the source code needed to generate, install, and (for an executable
+work) run the object code and to modify the work, including scripts to
+control those activities.  However, it does not include the work's
+System Libraries, or general-purpose tools or generally available free
+programs which are used unmodified in performing those activities but
+which are not part of the work.  For example, Corresponding Source
+includes interface definition files associated with source files for
+the work, and the source code for shared libraries and dynamically
+linked subprograms that the work is specifically designed to require,
+such as by intimate data communication or control flow between those
+subprograms and other parts of the work.
+
+The Corresponding Source need not include anything that users
+can regenerate automatically from other parts of the Corresponding
+Source.
+
+The Corresponding Source for a work in source code form is that
+same work.
+
+2. Basic Permissions.
+
+All rights granted under this License are granted for the term of
+copyright on the Program, and are irrevocable provided the stated
+conditions are met.  This License explicitly affirms your unlimited
+permission to run the unmodified Program.  The output from running a
+covered work is covered by this License only if the output, given its
+content, constitutes a covered work.  This License acknowledges your
+rights of fair use or other equivalent, as provided by copyright law.
+
+You may make, run and propagate covered works that you do not
+convey, without conditions so long as your license otherwise remains
+in force.  You may convey covered works to others for the sole purpose
+of having them make modifications exclusively for you, or provide you
+with facilities for running those works, provided that you comply with
+the terms of this License in conveying all material for which you do
+not control copyright.  Those thus making or running the covered works
+for you must do so exclusively on your behalf, under your direction
+and control, on terms that prohibit them from making any copies of
+your copyrighted material outside their relationship with you.
+
+Conveying under any other circumstances is permitted solely under
+the conditions stated below.  Sublicensing is not allowed; section 10
+makes it unnecessary.
+
+3. Protecting Users' Legal Rights From Anti-Circumvention Law.
+
+No covered work shall be deemed part of an effective technological
+measure under any applicable law fulfilling obligations under article
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+similar laws prohibiting or restricting circumvention of such
+measures.
+
+When you convey a covered work, you waive any legal power to forbid
+circumvention of technological measures to the extent such circumvention
+is effected by exercising rights under this License with respect to
+the covered work, and you disclaim any intention to limit operation or
+modification of the work as a means of enforcing, against the work's
+users, your or third parties' legal rights to forbid circumvention of
+technological measures.
+
+4. Conveying Verbatim Copies.
+
+You may convey verbatim copies of the Program's source code as you
+receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice;
+keep intact all notices stating that this License and any
+non-permissive terms added in accord with section 7 apply to the code;
+keep intact all notices of the absence of any warranty; and give all
+recipients a copy of this License along with the Program.
+
+You may charge any price or no price for each copy that you convey,
+and you may offer support or warranty protection for a fee.
+
+5. Conveying Modified Source Versions.
+
+You may convey a work based on the Program, or the modifications to
+produce it from the Program, in the form of source code under the
+terms of section 4, provided that you also meet all of these conditions:
+
+a) The work must carry prominent notices stating that you modified
+it, and giving a relevant date.
+
+b) The work must carry prominent notices stating that it is
+released under this License and any conditions added under section
+7.  This requirement modifies the requirement in section 4 to
+"keep intact all notices".
+
+c) You must license the entire work, as a whole, under this
+License to anyone who comes into possession of a copy.  This
+License will therefore apply, along with any applicable section 7
+additional terms, to the whole of the work, and all its parts,
+regardless of how they are packaged.  This License gives no
+permission to license the work in any other way, but it does not
+invalidate such permission if you have separately received it.
+
+d) If the work has interactive user interfaces, each must display
+Appropriate Legal Notices; however, if the Program has interactive
+interfaces that do not display Appropriate Legal Notices, your
+work need not make them do so.
+
+A compilation of a covered work with other separate and independent
+works, which are not by their nature extensions of the covered work,
+and which are not combined with it such as to form a larger program,
+in or on a volume of a storage or distribution medium, is called an
+"aggregate" if the compilation and its resulting copyright are not
+used to limit the access or legal rights of the compilation's users
+beyond what the individual works permit.  Inclusion of a covered work
+in an aggregate does not cause this License to apply to the other
+parts of the aggregate.
+
+6. Conveying Non-Source Forms.
+
+You may convey a covered work in object code form under the terms
+of sections 4 and 5, provided that you also convey the
+machine-readable Corresponding Source under the terms of this License,
+in one of these ways:
+
+a) Convey the object code in, or embodied in, a physical product
+(including a physical distribution medium), accompanied by the
+Corresponding Source fixed on a durable physical medium
+customarily used for software interchange.
+
+b) Convey the object code in, or embodied in, a physical product
+(including a physical distribution medium), accompanied by a
+written offer, valid for at least three years and valid for as
+long as you offer spare parts or customer support for that product
+model, to give anyone who possesses the object code either (1) a
+copy of the Corresponding Source for all the software in the
+product that is covered by this License, on a durable physical
+medium customarily used for software interchange, for a price no
+more than your reasonable cost of physically performing this
+conveying of source, or (2) access to copy the
+Corresponding Source from a network server at no charge.
+
+c) Convey individual copies of the object code with a copy of the
+written offer to provide the Corresponding Source.  This
+alternative is allowed only occasionally and noncommercially, and
+only if you received the object code with such an offer, in accord
+with subsection 6b.
+
+d) Convey the object code by offering access from a designated
+place (gratis or for a charge), and offer equivalent access to the
+Corresponding Source in the same way through the same place at no
+further charge.  You need not require recipients to copy the
+Corresponding Source along with the object code.  If the place to
+copy the object code is a network server, the Corresponding Source
+may be on a different server (operated by you or a third party)
+that supports equivalent copying facilities, provided you maintain
+clear directions next to the object code saying where to find the
+Corresponding Source.  Regardless of what server hosts the
+Corresponding Source, you remain obligated to ensure that it is
+available for as long as needed to satisfy these requirements.
+
+e) Convey the object code using peer-to-peer transmission, provided
+you inform other peers where the object code and Corresponding
+Source of the work are being offered to the general public at no
+charge under subsection 6d.
+
+A separable portion of the object code, whose source code is excluded
+from the Corresponding Source as a System Library, need not be
+included in conveying the object code work.
+
+A "User Product" is either (1) a "consumer product", which means any
+tangible personal property which is normally used for personal, family,
+or household purposes, or (2) anything designed or sold for incorporation
+into a dwelling.  In determining whether a product is a consumer product,
+doubtful cases shall be resolved in favor of coverage.  For a particular
+product received by a particular user, "normally used" refers to a
+typical or common use of that class of product, regardless of the status
+of the particular user or of the way in which the particular user
+actually uses, or expects or is expected to use, the product.  A product
+is a consumer product regardless of whether the product has substantial
+commercial, industrial or non-consumer uses, unless such uses represent
+the only significant mode of use of the product.
+
+"Installation Information" for a User Product means any methods,
+procedures, authorization keys, or other information required to install
+and execute modified versions of a covered work in that User Product from
+a modified version of its Corresponding Source.  The information must
+suffice to ensure that the continued functioning of the modified object
+code is in no case prevented or interfered with solely because
+modification has been made.
+
+If you convey an object code work under this section in, or with, or
+specifically for use in, a User Product, and the conveying occurs as
+part of a transaction in which the right of possession and use of the
+User Product is transferred to the recipient in perpetuity or for a
+fixed term (regardless of how the transaction is characterized), the
+Corresponding Source conveyed under this section must be accompanied
+by the Installation Information.  But this requirement does not apply
+if neither you nor any third party retains the ability to install
+modified object code on the User Product (for example, the work has
+been installed in ROM).
+
+The requirement to provide Installation Information does not include a
+requirement to continue to provide support service, warranty, or updates
+for a work that has been modified or installed by the recipient, or for
+the User Product in which it has been modified or installed.  Access to a
+network may be denied when the modification itself materially and
+adversely affects the operation of the network or violates the rules and
+protocols for communication across the network.
+
+Corresponding Source conveyed, and Installation Information provided,
+in accord with this section must be in a format that is publicly
+documented (and with an implementation available to the public in
+source code form), and must require no special password or key for
+unpacking, reading or copying.
+
+7. Additional Terms.
+
+"Additional permissions" are terms that supplement the terms of this
+License by making exceptions from one or more of its conditions.
+Additional permissions that are applicable to the entire Program shall
+be treated as though they were included in this License, to the extent
+that they are valid under applicable law.  If additional permissions
+apply only to part of the Program, that part may be used separately
+under those permissions, but the entire Program remains governed by
+this License without regard to the additional permissions.
+
+When you convey a copy of a covered work, you may at your option
+remove any additional permissions from that copy, or from any part of
+it.  (Additional permissions may be written to require their own
+removal in certain cases when you modify the work.)  You may place
+additional permissions on material, added by you to a covered work,
+for which you have or can give appropriate copyright permission.
+
+Notwithstanding any other provision of this License, for material you
+add to a covered work, you may (if authorized by the copyright holders of
+that material) supplement the terms of this License with terms:
+
+a) Disclaiming warranty or limiting liability differently from the
+terms of sections 15 and 16 of this License; or
+
+b) Requiring preservation of specified reasonable legal notices or
+author attributions in that material or in the Appropriate Legal
+Notices displayed by works containing it; or
+
+c) Prohibiting misrepresentation of the origin of that material, or
+requiring that modified versions of such material be marked in
+reasonable ways as different from the original version; or
+
+d) Limiting the use for publicity purposes of names of licensors or
+authors of the material; or
+
+e) Declining to grant rights under trademark law for use of some
+trade names, trademarks, or service marks; or
+
+f) Requiring indemnification of licensors and authors of that
+material by anyone who conveys the material (or modified versions of
+it) with contractual assumptions of liability to the recipient, for
+any liability that these contractual assumptions directly impose on
+those licensors and authors.
+
+All other non-permissive additional terms are considered "further
+restrictions" within the meaning of section 10.  If the Program as you
+received it, or any part of it, contains a notice stating that it is
+governed by this License along with a term that is a further
+restriction, you may remove that term.  If a license document contains
+a further restriction but permits relicensing or conveying under this
+License, you may add to a covered work material governed by the terms
+of that license document, provided that the further restriction does
+not survive such relicensing or conveying.
+
+If you add terms to a covered work in accord with this section, you
+must place, in the relevant source files, a statement of the
+additional terms that apply to those files, or a notice indicating
+where to find the applicable terms.
+
+Additional terms, permissive or non-permissive, may be stated in the
+form of a separately written license, or stated as exceptions;
+the above requirements apply either way.
+
+8. Termination.
+
+You may not propagate or modify a covered work except as expressly
+provided under this License.  Any attempt otherwise to propagate or
+modify it is void, and will automatically terminate your rights under
+this License (including any patent licenses granted under the third
+paragraph of section 11).
+
+However, if you cease all violation of this License, then your
+license from a particular copyright holder is reinstated (a)
+provisionally, unless and until the copyright holder explicitly and
+finally terminates your license, and (b) permanently, if the copyright
+holder fails to notify you of the violation by some reasonable means
+prior to 60 days after the cessation.
+
+Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from that
+copyright holder, and you cure the violation prior to 30 days after
+your receipt of the notice.
+
+Termination of your rights under this section does not terminate the
+licenses of parties who have received copies or rights from you under
+this License.  If your rights have been terminated and not permanently
+reinstated, you do not qualify to receive new licenses for the same
+material under section 10.
+
+9. Acceptance Not Required for Having Copies.
+
+You are not required to accept this License in order to receive or
+run a copy of the Program.  Ancillary propagation of a covered work
+occurring solely as a consequence of using peer-to-peer transmission
+to receive a copy likewise does not require acceptance.  However,
+nothing other than this License grants you permission to propagate or
+modify any covered work.  These actions infringe copyright if you do
+not accept this License.  Therefore, by modifying or propagating a
+covered work, you indicate your acceptance of this License to do so.
+
+10. Automatic Licensing of Downstream Recipients.
+
+Each time you convey a covered work, the recipient automatically
+receives a license from the original licensors, to run, modify and
+propagate that work, subject to this License.  You are not responsible
+for enforcing compliance by third parties with this License.
+
+An "entity transaction" is a transaction transferring control of an
+organization, or substantially all assets of one, or subdividing an
+organization, or merging organizations.  If propagation of a covered
+work results from an entity transaction, each party to that
+transaction who receives a copy of the work also receives whatever
+licenses to the work the party's predecessor in interest had or could
+give under the previous paragraph, plus a right to possession of the
+Corresponding Source of the work from the predecessor in interest, if
+the predecessor has it or can get it with reasonable efforts.
+
+You may not impose any further restrictions on the exercise of the
+rights granted or affirmed under this License.  For example, you may
+not impose a license fee, royalty, or other charge for exercise of
+rights granted under this License, and you may not initiate litigation
+(including a cross-claim or counterclaim in a lawsuit) alleging that
+any patent claim is infringed by making, using, selling, offering for
+sale, or importing the Program or any portion of it.
+
+11. Patents.
+
+A "contributor" is a copyright holder who authorizes use under this
+License of the Program or a work on which the Program is based.  The
+work thus licensed is called the contributor's "contributor version".
+
+A contributor's "essential patent claims" are all patent claims
+owned or controlled by the contributor, whether already acquired or
+hereafter acquired, that would be infringed by some manner, permitted
+by this License, of making, using, or selling its contributor version,
+but do not include claims that would be infringed only as a
+consequence of further modification of the contributor version.  For
+purposes of this definition, "control" includes the right to grant
+patent sublicenses in a manner consistent with the requirements of
+this License.
+
+Each contributor grants you a non-exclusive, worldwide, royalty-free
+patent license under the contributor's essential patent claims, to
+make, use, sell, offer for sale, import and otherwise run, modify and
+propagate the contents of its contributor version.
+
+In the following three paragraphs, a "patent license" is any express
+agreement or commitment, however denominated, not to enforce a patent
+(such as an express permission to practice a patent or covenant not to
+sue for patent infringement).  To "grant" such a patent license to a
+party means to make such an agreement or commitment not to enforce a
+patent against the party.
+
+If you convey a covered work, knowingly relying on a patent license,
+and the Corresponding Source of the work is not available for anyone
+to copy, free of charge and under the terms of this License, through a
+publicly available network server or other readily accessible means,
+then you must either (1) cause the Corresponding Source to be so
+available, or (2) arrange to deprive yourself of the benefit of the
+patent license for this particular work, or (3) arrange, in a manner
+consistent with the requirements of this License, to extend the patent
+license to downstream recipients.  "Knowingly relying" means you have
+actual knowledge that, but for the patent license, your conveying the
+covered work in a country, or your recipient's use of the covered work
+in a country, would infringe one or more identifiable patents in that
+country that you have reason to believe are valid.
+
+If, pursuant to or in connection with a single transaction or
+arrangement, you convey, or propagate by procuring conveyance of, a
+covered work, and grant a patent license to some of the parties
+receiving the covered work authorizing them to use, propagate, modify
+or convey a specific copy of the covered work, then the patent license
+you grant is automatically extended to all recipients of the covered
+work and works based on it.
+
+A patent license is "discriminatory" if it does not include within
+the scope of its coverage, prohibits the exercise of, or is
+conditioned on the non-exercise of one or more of the rights that are
+specifically granted under this License.  You may not convey a covered
+work if you are a party to an arrangement with a third party that is
+in the business of distributing software, under which you make payment
+to the third party based on the extent of your activity of conveying
+the work, and under which the third party grants, to any of the
+parties who would receive the covered work from you, a discriminatory
+patent license (a) in connection with copies of the covered work
+conveyed by you (or copies made from those copies), or (b) primarily
+for and in connection with specific products or compilations that
+contain the covered work, unless you entered into that arrangement,
+or that patent license was granted, prior to 28 March 2007.
+
+Nothing in this License shall be construed as excluding or limiting
+any implied license or other defenses to infringement that may
+otherwise be available to you under applicable patent law.
+
+12. No Surrender of Others' Freedom.
+
+If conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot convey a
+covered work so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you may
+not convey it at all.  For example, if you agree to terms that obligate you
+to collect a royalty for further conveying from those to whom you convey
+the Program, the only way you could satisfy both those terms and this
+License would be to refrain entirely from conveying the Program.
+
+13. Use with the GNU Affero General Public License.
+
+Notwithstanding any other provision of this License, you have
+permission to link or combine any covered work with a work licensed
+under version 3 of the GNU Affero General Public License into a single
+combined work, and to convey the resulting work.  The terms of this
+License will continue to apply to the part which is the covered work,
+but the special requirements of the GNU Affero General Public License,
+section 13, concerning interaction through a network will apply to the
+combination as such.
+
+14. Revised Versions of this License.
+
+The Free Software Foundation may publish revised and/or new versions of
+the GNU General Public License from time to time.  Such new versions will
+be similar in spirit to the present version, but may differ in detail to
+address new problems or concerns.
+
+Each version is given a distinguishing version number.  If the
+Program specifies that a certain numbered version of the GNU General
+Public License "or any later version" applies to it, you have the
+option of following the terms and conditions either of that numbered
+version or of any later version published by the Free Software
+Foundation.  If the Program does not specify a version number of the
+GNU General Public License, you may choose any version ever published
+by the Free Software Foundation.
+
+If the Program specifies that a proxy can decide which future
+versions of the GNU General Public License can be used, that proxy's
+public statement of acceptance of a version permanently authorizes you
+to choose that version for the Program.
+
+Later license versions may give you additional or different
+permissions.  However, no additional obligations are imposed on any
+author or copyright holder as a result of your choosing to follow a
+later version.
+
+15. Disclaimer of Warranty.
+
+THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY
+OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+16. Limitation of Liability.
+
+IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
+THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
+DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
+PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
+EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGES.
+
+17. Interpretation of Sections 15 and 16.
+
+If the disclaimer of warranty and limitation of liability provided
+above cannot be given local legal effect according to their terms,
+reviewing courts shall apply local law that most closely approximates
+an absolute waiver of all civil liability in connection with the
+Program, unless a warranty or assumption of liability accompanies a
+copy of the Program in return for a fee.
+
+END OF TERMS AND CONDITIONS
+
+How to Apply These Terms to Your New Programs
+
+If you develop a new program, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make it
+free software which everyone can redistribute and change under these terms.
+
+To do so, attach the following notices to the program.  It is safest
+to attach them to the start of each source file to most effectively
+state the exclusion of warranty; and each file should have at least
+the "copyright" line and a pointer to where the full notice is found.
+
+&lt;one line to give the program's name and a brief idea of what it does.&gt;
+Copyright (C) &lt;year&gt;  &lt;name of author&gt;
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.
+
+Also add information on how to contact you by electronic and paper mail.
+
+If the program does terminal interaction, make it output a short
+notice like this when it starts in an interactive mode:
+
+&lt;program&gt;  Copyright (C) &lt;year&gt;  &lt;name of author&gt;
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type `show c' for details.
+
+The hypothetical commands `show w' and `show c' should show the appropriate
+parts of the General Public License.  Of course, your program's commands
+might be different; for a GUI interface, you would use an "about box".
+
+You should also get your employer (if you work as a programmer) or school,
+if any, to sign a "copyright disclaimer" for the program, if necessary.
+For more information on this, and how to apply and follow the GNU GPL, see
+&lt;https://www.gnu.org/licenses/&gt;.
+
+The GNU General Public License does not permit incorporating your program
+into proprietary programs.  If your program is a subroutine library, you
+may consider it more useful to permit linking proprietary applications with
+the library.  If this is what you want to do, use the GNU Lesser General
+Public License instead of this License.  But first, please read
+&lt;https://www.gnu.org/licenses/why-not-lgpl.html&gt;.</pre>
+          <h4 class="doc-sec" id="bsdSec">Scratch · BSD 3-Clause License</h4>
+          <pre class="license-pre">Copyright (c) &lt;year&gt; &lt;owner&gt;.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
+        </div>
+      </div>
+
+      <div class="modal-foot" id="licenseFoot" hidden>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="licenseBack2">返回条款列表</button>
+        </div>
+      </div>
+
+      <div class="modal-foot" id="termsFoot">
+        <label class="terms-check">
+          <input type="checkbox" id="termsAgree">
+          <span>我已阅读并同意上述条款</span>
+        </label>
+        <p class="agree-hint" id="agreeHint">还需阅读并同意「支持范围」条款</p>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close>暂不同意</button>
+          <button type="button" class="btn-primary" id="termsAccept" disabled>同意并继续</button>
+        </div>
+      </div>
+
+      <div class="modal-foot" id="scopeFoot" hidden>
+        <label class="terms-check">
+          <input type="checkbox" id="scopeAgree">
+          <span>我已阅读并同意本条款</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-primary" id="scopeOk" disabled>同意并返回</button>
+        </div>
+      </div>
+
+      <!-- 条款同意后：展示群号与加群入口 -->
+      <div class="modal-body join-body" id="joinBody" hidden>
+        <p class="join-body-text">条款已确认。加群时请备注「SKYEditor 内测」，管理员审核通过后即可入群，安装包发布在群公告。</p>
+        <p class="join-number is-ready join-body-number">1135156408</p>
+        <p class="join-hint">在 QQ 中搜索该群号，或点击下方按钮直接加入。</p>
+      </div>
+
+      <div class="modal-foot" id="joinFoot" hidden>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close>稍后再说</button>
+          <button type="button" class="btn-primary" id="joinGo">直接加入内测群</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
 
   <script>
@@ -646,6 +1934,184 @@
       window.addEventListener('scroll', sync, { passive: true });
       window.addEventListener('resize', sync, { passive: true });
       sync();
+    })();
+  </script>
+  <script>
+    /* ================= 服务条款弹窗：同意条款后才展示群号与加群入口 ================= */
+    (function () {
+      var modal = document.getElementById('termsModal');
+      var panel = modal ? modal.querySelector('.modal-panel') : null;
+      var joinBtn = document.getElementById('joinBtn');
+      var agree = document.getElementById('termsAgree');
+      var accept = document.getElementById('termsAccept');
+      var hint = document.getElementById('agreeHint');
+      var termsBody = document.getElementById('termsBody');
+      var termsFoot = document.getElementById('termsFoot');
+      var scopeBody = document.getElementById('scopeBody');
+      var scopeFoot = document.getElementById('scopeFoot');
+      var scopeOpen = document.getElementById('scopeOpen');
+      var scopeBack = document.getElementById('scopeBack');
+      var scopeAgree = document.getElementById('scopeAgree');
+      var scopeOk = document.getElementById('scopeOk');
+      var scopeState = document.getElementById('scopeState');
+      var licenseBody = document.getElementById('licenseBody');
+      var licenseFoot = document.getElementById('licenseFoot');
+      var licenseOpen = document.getElementById('licenseOpen');
+      var licenseBack = document.getElementById('licenseBack');
+      var licenseBack2 = document.getElementById('licenseBack2');
+      var joinBody = document.getElementById('joinBody');
+      var joinFoot = document.getElementById('joinFoot');
+      var joinGo = document.getElementById('joinGo');
+      var joinLocked = document.getElementById('joinLocked');
+      var joinPanel = document.getElementById('joinPanel');
+      var joinDirect = document.getElementById('joinDirect');
+      var modalKicker = document.getElementById('modalKicker');
+      var modalTitle = document.getElementById('termsTitle');
+      if (!modal || !joinBtn || !agree || !accept) return;
+
+      var url = joinDirect ? joinDirect.getAttribute('href') : 'https://qm.qq.com/q/o95YpIwa1U';
+      var lastFocus = null;
+      var scopeAgreed = false;
+
+      function setHead(kicker, title) {
+        if (modalKicker) modalKicker.textContent = kicker;
+        if (modalTitle) modalTitle.textContent = title;
+      }
+      function resetViews() {
+        termsBody.hidden = true;
+        termsFoot.hidden = true;
+        scopeBody.hidden = true;
+        scopeFoot.hidden = true;
+        if (licenseBody) licenseBody.hidden = true;
+        if (licenseFoot) licenseFoot.hidden = true;
+        if (joinBody) joinBody.hidden = true;
+        if (joinFoot) joinFoot.hidden = true;
+        panel.classList.remove('is-doc');
+      }
+      function showTerms() {
+        resetViews();
+        termsBody.hidden = false;
+        termsFoot.hidden = false;
+        termsBody.scrollTop = 0;
+        setHead('Beta Terms', '内测服务条款');
+      }
+      function showScope() {
+        resetViews();
+        scopeBody.hidden = false;
+        scopeFoot.hidden = false;
+        scopeBody.scrollTop = 0;
+        panel.classList.add('is-doc');
+        setHead('Beta Terms', '内测服务条款');
+        if (scopeAgree) {
+          scopeAgree.checked = scopeAgreed;
+          if (scopeOk) scopeOk.disabled = !scopeAgreed;
+          scopeAgree.focus();
+        }
+      }
+      function showLicense() {
+        resetViews();
+        if (licenseBody) licenseBody.hidden = false;
+        if (licenseFoot) licenseFoot.hidden = false;
+        if (licenseBody) licenseBody.scrollTop = 0;
+        panel.classList.add('is-doc');
+        setHead('Beta Terms', '内测服务条款');
+      }
+      function showJoin() {
+        resetViews();
+        if (joinBody) joinBody.hidden = false;
+        if (joinFoot) joinFoot.hidden = false;
+        setHead('Beta Access', '加入内测群');
+        if (panel && panel.focus) panel.focus();
+      }
+      /* 同意条款后，页面上才放开群号与直接加群按钮 */
+      function unlockPage() {
+        if (joinLocked) joinLocked.hidden = true;
+        if (joinPanel) joinPanel.hidden = false;
+        joinBtn.hidden = true;
+        if (joinDirect) joinDirect.hidden = false;
+      }
+      function syncAccept() {
+        accept.disabled = !(agree.checked && scopeAgreed);
+        if (hint) hint.hidden = scopeAgreed;
+      }
+      function openModal() {
+        lastFocus = document.activeElement;
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+        agree.checked = false;
+        scopeAgreed = false;
+        if (scopeAgree) scopeAgree.checked = false;
+        if (scopeOk) scopeOk.disabled = true;
+        if (scopeState) {
+          scopeState.textContent = '未阅读';
+          scopeState.classList.remove('is-agreed');
+        }
+        showTerms();
+        syncAccept();
+        if (panel && panel.focus) panel.focus();
+      }
+      function closeModal() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      }
+
+      joinBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal();
+      });
+      modal.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-close]')) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.keyCode === 27) && !modal.hidden) closeModal();
+      });
+      agree.addEventListener('change', syncAccept);
+      if (scopeOpen) scopeOpen.addEventListener('click', showScope);
+      if (licenseOpen) licenseOpen.addEventListener('click', showLicense);
+      if (licenseBack) licenseBack.addEventListener('click', function () {
+        showTerms();
+        syncAccept();
+      });
+      if (licenseBack2) licenseBack2.addEventListener('click', function () {
+        showTerms();
+        syncAccept();
+      });
+      if (licenseBody) {
+        licenseBody.querySelectorAll('[data-jump]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var target = document.getElementById(chip.getAttribute('data-jump'));
+            if (target && target.scrollIntoView) target.scrollIntoView({ block: 'start' });
+          });
+        });
+      }
+      if (scopeBack) scopeBack.addEventListener('click', function () {
+        showTerms();
+        syncAccept();
+      });
+      if (scopeAgree) scopeAgree.addEventListener('change', function () {
+        if (scopeOk) scopeOk.disabled = !scopeAgree.checked;
+      });
+      if (scopeOk) scopeOk.addEventListener('click', function () {
+        if (!scopeAgree || !scopeAgree.checked) return;
+        scopeAgreed = true;
+        if (scopeState) {
+          scopeState.textContent = '已同意';
+          scopeState.classList.add('is-agreed');
+        }
+        showTerms();
+        syncAccept();
+      });
+      accept.addEventListener('click', function () {
+        if (accept.disabled) return;
+        unlockPage();
+        showJoin();
+      });
+      if (joinGo) joinGo.addEventListener('click', function () {
+        closeModal();
+        window.open(url, '_blank', 'noopener');
+      });
     })();
   </script>
   <script src="version.js"></script>

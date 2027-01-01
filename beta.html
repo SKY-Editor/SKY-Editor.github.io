@@ -884,12 +884,12 @@
                 <p class="join-number is-ready">1135156408</p>
                 <p class="join-hint">在 QQ 中搜索该群号，或点击下方按钮直接加入。</p>
               </div>
-              <button type="button" id="joinBtn" class="btn-join is-ready">
+              <button type="button" id="joinBtn" class="btn-join is-disabled" disabled aria-disabled="true" title="内测已取消">
                 <i class="fa fa-qq"></i><span>申请加入内测计划</span>
               </button>
-              <a href="https://qm.qq.com/q/o95YpIwa1U" target="_blank" rel="noopener" id="joinDirect" class="btn-join is-ready" hidden>
+              <span id="joinDirect" class="btn-join is-disabled" aria-disabled="true" hidden>
                 <i class="fa fa-qq"></i><span>直接加入内测群</span>
-              </a>
+              </span>
             </div>
           </div>
         </section>
@@ -1848,7 +1848,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
       <div class="modal-foot" id="joinFoot" hidden>
         <div class="modal-actions">
           <button type="button" class="btn-ghost" data-close>稍后再说</button>
-          <button type="button" class="btn-primary" id="joinGo">直接加入内测群</button>
+          <button type="button" class="btn-primary" id="joinGo" disabled aria-disabled="true" title="内测已取消">直接加入内测群</button>
         </div>
       </div>
     </div>
@@ -1969,7 +1969,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
       var modalTitle = document.getElementById('termsTitle');
       if (!modal || !joinBtn || !agree || !accept) return;
 
-      var url = joinDirect ? joinDirect.getAttribute('href') : 'https://qm.qq.com/q/o95YpIwa1U';
+      var url = 'https://qm.qq.com/q/o95YpIwa1U';
       var lastFocus = null;
       var scopeAgreed = false;
 
@@ -2115,5 +2115,6 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     })();
   </script>
   <script src="version.js"></script>
+  <script src="notice.js"></script>
 </body>
 </html>
